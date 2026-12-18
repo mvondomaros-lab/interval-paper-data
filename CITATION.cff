@@ -70,6 +70,26 @@ references:
     end: 9246
     doi: 10.1021/acs.jctc.6c00645
   - type: article
+    title: >-
+      Insights into Dermal Permeation of Skin Oil Oxidation Products from
+      Enhanced Sampling Molecular Dynamics Simulation
+    authors:
+      - family-names: Thomas
+        given-names: Rinto
+      - family-names: Prabhakar
+        given-names: Praveen Ranganath
+      - family-names: Tobias
+        given-names: Douglas J.
+      - family-names: von Domaros
+        given-names: Michael
+    journal: The Journal of Physical Chemistry B
+    year: 2025
+    volume: 129
+    issue: 6
+    start: 1784
+    end: 1794
+    doi: 10.1021/acs.jpcb.4c08090
+  - type: article
     title: Modeling Diffusion and Permeation Across the Stratum Corneum Lipid Barrier
     authors:
       - family-names: Thomas

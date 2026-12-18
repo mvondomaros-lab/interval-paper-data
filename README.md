@@ -13,16 +13,78 @@ Molecular dynamics inputs accompanying:
 Coordinates, topologies, force-field parameters, periodic-cell information,
 and NAMD/Colvars configurations for the following systems:
 
-| Directory | System |
-| --- | --- |
-| [`POPC100/`](POPC100/) | Water in a 100-lipid POPC bilayer at 308 K; new RTA sampling |
-| [`POPC72/`](POPC72/) | Water in a 72-lipid POPC bilayer at 310 K; earlier reference system |
-| [`SC/water/`](SC/water/) | Water in a model stratum corneum lipid barrier |
-| [`SC/acetone/`](SC/acetone/) | Acetone in the same barrier |
-| [`SC/6mho/`](SC/6mho/) | 6-Methyl-5-hepten-2-one (6-MHO) in the same barrier |
+| Directory | System | Atoms | T / K | Box / Å |
+| --- | --- | ---: | ---: | --- |
+| [`POPC100/`](POPC100/) | Water in a 100-lipid POPC bilayer with 8,330 water molecules; new RTA sampling | 38,390 | 308 | 58.44 × 58.44 × 109.23 |
+| [`POPC72/`](POPC72/) | Water in a 72-lipid POPC bilayer with 2,967 water molecules; system of the earlier RTA study | 18,549 | 310 | 48.43 × 48.43 × 76.34 |
+| [`SC/water/`](SC/water/) | Water in a model stratum corneum (SC) lipid barrier | 32,940 | 305.15 | 57.147 × 57.147 × 95.144 |
+| [`SC/acetone/`](SC/acetone/) | Acetone in the same barrier | 32,950 | 305.15 | 57.147 × 57.147 × 95.359 |
+| [`SC/6mho/`](SC/6mho/) | 6-Methyl-5-hepten-2-one (6-MHO) in the same barrier | 32,963 | 305.15 | 57.147 × 57.147 × 95.144 |
 
-Simulation protocols and analysis details are given in the paper and Supporting
-Information. Analysis is implemented in [PDDA](https://github.com/mvondomaros-lab/pdda).
+The SC barrier contains 200 lipids (68 ceramide NS 24:0, 66 cholesterol, and
+66 lignoceric acid) and 4,800 water molecules. Water counts include the tagged
+water permeant. Box lengths are rounded from `box.xsc`; the last one is along
+the membrane normal (z).
+
+Each directory contains:
+
+| File | Content |
+| --- | --- |
+| `structure.psf` | Topology (X-PLOR PSF; extended format for acetone and 6-MHO) |
+| `coordinates.pdb` | Starting coordinates |
+| `box.xsc` | Orthorhombic periodic cell (NAMD extended-system file) |
+| `parameters.prm` | All parameters of the system in one file: CHARMM36 lipids, CHARMM-modified TIP3P water, and CGenFF for acetone and 6-MHO |
+| `colvars.in` | Colvars input: collective variable, ABF bias, and harmonic walls |
+| `abf.conf` | NAMD configuration for one ABF segment |
+| `flags.pdb` | SC only: atom groups in the B column (1 = reference lipid atoms, 2 = permeant); not read by any included input, see below |
+
+Trajectories, restart files, ABF gradients, and run files for equilibration
+and unbiased MD are not included. Simulation protocols and analysis details
+are given in the paper and Supporting Information. Analysis is implemented in
+[PDDA](https://github.com/mvondomaros-lab/pdda).
+
+## Conventions
+
+- Units are those of NAMD and Colvars: Å, kcal/mol, K, and fs.
+- The membrane normal is the z axis of the files. The coordinate x of the paper
+  is the Colvars `distanceZ` variable: the z component of the vector from the
+  center of mass of the reference group to that of the permeant, taken at the
+  nearest periodic image. The reference group consists of all lipid heavy
+  atoms. The permeant group consists of all permeant atoms: atoms 38388–38390
+  in POPC100, 1–3 in POPC72, 27079–27081 in SC/water, 32941–32950 in
+  SC/acetone, and 32941–32963 in SC/6mho (numbered from 1).
+- `colvars.in` uses bins of 0.1 Å, applies the full ABF bias after 1,000
+  samples per bin, and writes x every step (2 fs). Colvars divides wall force
+  constants by the squared colvar width, so `WallConstant 5.0` with a width of
+  0.1 Å corresponds to 500 kcal/mol/Å².
+- ABF samples −54.1 to 54.1 Å in POPC100 and −38 to 38 Å in POPC72, with walls
+  at these bounds.
+- NAMD resolves relative file names from the directory of the configuration
+  file.
+
+## Software
+
+The simulations require NAMD with Colvars. The Supporting Information lists
+NAMD 3.0.1 with its bundled Colvars; the input files themselves record no
+version. `CUDASOAintegrate` in `POPC100/abf.conf` requires the GPU-resident mode of
+NAMD 3.
+
+## Running the POPC inputs
+
+- `POPC72/abf.conf` starts a first segment from `coordinates.pdb` and `box.xsc`
+  and runs as shipped: 40,000,000 steps of 2 fs, or 80 ns.
+- `POPC100/abf.conf` continues a previous segment. Set `restart` to the folder
+  with `abf_popc_wat.restart.coor`, `.vel`, and `.xsc`. The Colvars state
+  `abf_popc_wat.restart.colvars.state` is read from the directory of
+  `abf.conf`, not from `$restart`.
+- To start a first POPC100 segment instead, comment out `binCoordinates`,
+  `binVelocities`, the restart `extendedSystem`, and `colvarsInput`, and
+  activate the commented `extendedSystem` and `temperature` lines.
+  `coordinates.pdb` contains no cell, so `box.xsc` is required.
+- Each POPC100 segment runs 1,500,000 steps (3 ns), but restart files are
+  written every 1,000,000 steps. A segment that continues from the `.restart`
+  files therefore starts at step 1,000,000 of the previous one, and the chain
+  advances by 2 ns per segment.
 
 ## Notes on the SC inputs
 
@@ -45,7 +107,8 @@ restrained simulations of the same system use 95.1438 Å.
 structure, the final frame of a restrained simulation centered at x = −40 Å. It
 is not the starting structure of the published simulations. The earlier
 coordinates placed 6-MHO at x = +3.4 Å, outside the −45 to −30 Å window defined
-in `colvars.in`.
+in `colvars.in`. `SC/6mho/flags.pdb` keeps the earlier coordinates; only its
+B column is used.
 
 **Running ABF.**
 
@@ -54,15 +117,27 @@ in `colvars.in`.
   windows are −45 to −30, −35 to −20, −25 to −5, −10 to 10, 5 to 25, 20 to 35,
   and 30 to 45 Å.
 - The three `abf.conf` files use the same simulation settings. They continue a
-  previous segment from restart files. Set `restart` to the folder with these
-  files. `SC/water/abf.conf` and `SC/6mho/abf.conf` also expect `base`, with the
-  input files in `$base/Config/`.
+  previous segment. Set `restart` to the folder with its final coordinates,
+  velocities, and cell (`NAME.coor`, `.vel`, `.xsc`) and its Colvars state
+  (`NAME.restart.colvars.state`), where `NAME` is `water_abf`, `acetone_abf`,
+  or `6mho_abf`. `SC/water/abf.conf` and `SC/6mho/abf.conf` also expect `base`
+  and read the structure, coordinates, and parameters from `$base/Config/`;
+  `colvars.in` is read from the directory of `abf.conf`.
 - To start a first segment instead, comment out `binCoordinates`,
   `binVelocities`, the restart `extendedSystem`, `colvarsInput`, and
   `reinitvels`, and activate the commented `extendedSystem` and `temperature`
   lines.
-- Each segment has 20,000,000 steps of 2 fs, or 40 ns. The comment in
-  `SC/water/abf.conf` that says 100 ns is incorrect.
+- Each segment has 20,000,000 steps of 2 fs, or 40 ns, and draws new
+  velocities at its start (`reinitvels`). In `SC/water/abf.conf`, the comment
+  that says 100 ns is incorrect, as are the comments that say PME is evaluated
+  every step (it is evaluated every 2 steps) and that energies are written
+  every 5,000 steps (every 50,000).
+
+**Atom-group files.** The `flags.pdb` files mark the reference lipid atoms and
+the permeant for use with Colvars `atomsFile`. The included `colvars.in` files
+list the atom numbers directly and do not read them. In
+`SC/acetone/flags.pdb`, the permeant group contains only the four heavy atoms
+of acetone, whereas `colvars.in` uses all ten atoms.
 
 ## Citation
 
@@ -72,5 +147,6 @@ metadata is provided in [`CITATION.cff`](CITATION.cff).
 Related studies:
 
 - Original RTA methodology: [Thomas et al., JCTC (2026)](https://doi.org/10.1021/acs.jctc.6c00645).
+- Enhanced-sampling study of skin-oil oxidation products in the SC barrier: [Thomas et al., J. Phys. Chem. B (2025)](https://doi.org/10.1021/acs.jpcb.4c08090).
 - Earlier SC transport study: [Thomas et al., ACS ES&T Air (2026)](https://doi.org/10.1021/acsestair.5c00412).
 - Inputs accompanying the original RTA study: [`rta-paper-data`](https://github.com/mvondomaros-lab/rta-paper-data).
