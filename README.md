@@ -36,7 +36,6 @@ Each directory contains:
 | `parameters.prm` | All parameters of the system in one file: CHARMM36 lipids, CHARMM-modified TIP3P water, and CGenFF for acetone and 6-MHO |
 | `colvars.in` | Colvars input: collective variable, ABF bias, and harmonic walls |
 | `abf.conf` | NAMD configuration for one ABF segment |
-| `flags.pdb` | SC only: atom groups in the B column (1 = reference lipid atoms, 2 = permeant); not read by any included input, see below |
 
 Trajectories, restart files, ABF gradients, and run files for equilibration
 and unbiased MD are not included. Simulation protocols and analysis details
@@ -107,8 +106,7 @@ restrained simulations of the same system use 95.1438 Å.
 structure, the final frame of a restrained simulation centered at x = −40 Å. It
 is not the starting structure of the published simulations. The earlier
 coordinates placed 6-MHO at x = +3.4 Å, outside the −45 to −30 Å window defined
-in `colvars.in`. `SC/6mho/flags.pdb` keeps the earlier coordinates; only its
-B column is used.
+in `colvars.in`.
 
 **Running ABF.**
 
@@ -133,11 +131,13 @@ B column is used.
   every step (it is evaluated every 2 steps) and that energies are written
   every 5,000 steps (every 50,000).
 
-**Atom-group files.** The `flags.pdb` files mark the reference lipid atoms and
-the permeant for use with Colvars `atomsFile`. The included `colvars.in` files
-list the atom numbers directly and do not read them. In
-`SC/acetone/flags.pdb`, the permeant group contains only the four heavy atoms
-of acetone, whereas `colvars.in` uses all ten atoms.
+## License
+
+The files in this repository are licensed under the Creative Commons
+Attribution 4.0 International license (CC BY 4.0), with one exception: the
+`parameters.prm` files. They contain CHARMM36 and CGenFF force-field
+parameters, which belong to their developers and are not covered by this
+license. See [`LICENSE.md`](LICENSE.md).
 
 ## Citation
 
