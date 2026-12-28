@@ -3,8 +3,7 @@ message: >-
   If you use these simulation inputs, please cite the associated paper in
   preferred-citation and record the repository commit used.
 title: >-
-  Simulation inputs for Choosing Spatial Resolution in the Residence-Time
-  Approach to Local Diffusivity
+  Simulation inputs for Spatial Resolution and Validity of Local Diffusion Models in Membranes
 type: dataset
 url: https://github.com/mvondomaros-lab/interval-paper-data
 repository-code: https://github.com/mvondomaros-lab/interval-paper-data
@@ -36,7 +35,7 @@ keywords:
   - Colvars
 preferred-citation:
   type: article
-  title: Choosing Spatial Resolution in the Residence-Time Approach to Local Diffusivity
+  title: Spatial Resolution and Validity of Local Diffusion Models in Membranes
   authors:
     - family-names: von Domaros
       given-names: Michael

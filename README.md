@@ -3,7 +3,7 @@
 Molecular dynamics inputs accompanying:
 
 > Michael von Domaros, Rinto Thomas, and Praveen Ranganath Prabhakar.
-> **Choosing Spatial Resolution in the Residence-Time Approach to Local Diffusivity.**
+> **Spatial Resolution and Validity of Local Diffusion Models in Membranes.**
 > arXiv:2610.29703 (2026).
 > [Preprint and Supporting Information](https://arxiv.org/abs/2610.29703) ·
 > [DOI](https://doi.org/10.48550/arXiv.2610.29703)
