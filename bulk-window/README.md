@@ -234,16 +234,10 @@ windows in `bw_run3.py` (`old_windows_npy`), they are unchanged.
 | `bw_analysis3.py` | Aggregation of the per-replica sums, selection with `select_profile`, jackknife and bootstrap over replicas (2,000 resamples, seed 20261219), and output tables; tag `pooled` gives the 2–204 ns result |
 | `run_reps3.sh`, `run_main3.sh` | Drivers that ran the steps above |
 
-**Software.** The analysis ran with PDDA at commit
-`398f4c26ae47a90a625a01a81d7be7f541be6949` with uncommitted changes in the
-working tree. [`analysis/pdda_sources.md5`](analysis/pdda_sources.md5) records
-the MD5 sums of the PDDA sources used. Compared with that commit:
-
-- `pdda/rta.py`, `pdda/profiles.py`, and `pdda/__init__.py` differ only in
-  docstrings and formatting;
-- `pdda/statistics.py` and `notebooks/cache_helpers.py` are identical;
-- `pdda/propagators.py`, which the RTA analysis does not use, has two small
-  code changes.
+**Software.** The analysis ran with PDDA 0.8, commit
+[`805cddfae1930239abaf63b1b94d9f669333282a`](https://github.com/mvondomaros-lab/pdda/commit/805cddfae1930239abaf63b1b94d9f669333282a)
+of the public repository. [`analysis/pdda_sources.md5`](analysis/pdda_sources.md5)
+records the MD5 sums of the PDDA sources used; they are those of that commit.
 
 **Paths.** The scripts refer to the original working folders: the packed files
 as `../packed3/rNN.npz`, PDDA in `~/Projects/PDDA`, and outputs under
