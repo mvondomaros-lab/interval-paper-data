@@ -3,7 +3,7 @@ message: >-
   If you use these simulation inputs, please cite the associated paper in
   preferred-citation and record the repository commit used.
 title: >-
-  Simulation inputs for Spatial Resolution and Validity of Local Diffusion Models in Membranes
+  Simulation inputs and position trajectories for Spatial Resolution and Validity of Local Diffusion Models in Membranes
 type: dataset
 url: https://github.com/mvondomaros-lab/interval-paper-data
 repository-code: https://github.com/mvondomaros-lab/interval-paper-data

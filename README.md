@@ -1,6 +1,6 @@
-# Simulation inputs for interval-width selection in the residence-time approach
+# Simulation inputs and position trajectories for interval-width selection in the residence-time approach
 
-Molecular dynamics inputs accompanying:
+Molecular dynamics inputs and position trajectories accompanying:
 
 > Michael von Domaros, Rinto Thomas, and Praveen Ranganath Prabhakar.
 > **Spatial Resolution and Validity of Local Diffusion Models in Membranes.**
@@ -75,8 +75,9 @@ Supporting Information. Analysis is implemented in
 ## Software
 
 The simulations require NAMD with Colvars. The Supporting Information lists
-NAMD 3.0.1 with its bundled Colvars; the input files themselves record no
-version. `CUDASOAintegrate` in `POPC100/abf.conf` requires the GPU-resident mode of
+NAMD 3.0.1 for the POPC ABF sampling and NAMD 3.0.3 for all other new
+simulations, each with its bundled Colvars; the input files themselves record
+no version. `CUDASOAintegrate` in `POPC100/abf.conf` requires the GPU-resident mode of
 NAMD 3.
 
 ## Running the POPC inputs
@@ -109,9 +110,10 @@ Information, and match `colvars.in` (32,950 atoms for acetone, 32,963 for
 6-MHO no longer exist. The systems were identified by the water count, the atom
 numbering, and the box length along the membrane normal. For 6-MHO, logs of
 restrained simulations of the same system confirm the box length of
-95.1438 Å. For acetone, the box length of 95.359 Å agrees with the Supporting
-Information, but we found no simulation log that confirms it; the preserved
-restrained simulations of the same system use 95.1438 Å.
+95.1438 Å. For acetone, `box.xsc` holds 95.359 Å, but we found no simulation
+log that confirms it; the preserved restrained simulations and the bulk-window
+simulations of the same system use 95.1438 Å, the value listed in the
+Supporting Information.
 
 **6-MHO starting coordinates.** `SC/6mho/coordinates.pdb` is a new starting
 structure, the final frame of a restrained simulation centered at x = −40 Å. It
