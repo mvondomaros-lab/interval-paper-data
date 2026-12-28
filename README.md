@@ -38,14 +38,17 @@ Each directory contains:
 | `abf.conf` | NAMD configuration for one ABF segment |
 
 Trajectories, restart files, ABF gradients, and run files for equilibration
-and unbiased MD are not included, with one exception.
+and unbiased MD are not included, with two exceptions.
 [`bulk-window/`](bulk-window/) documents the bulk-window ABF simulations of the
 three SC systems, in which the permeant is confined to the water phase
 (32.0 Å ≤ x′ ≤ L_z − 32.0 Å; 16 replicas × 204 ns per system). It contains
 their inputs, starting structures, starting bias, run and analysis scripts,
 and checksums. Their position trajectories (x′ at every 2 fs step, 48 files,
-2.5 GB) are assets of the GitHub release [`TAG`](https://github.com/mvondomaros-lab/interval-paper-data/releases/tag/TAG)
+2.5 GB) are assets of the GitHub release [`v1.0`](https://github.com/mvondomaros-lab/interval-paper-data/releases/tag/v1.0)
 and are read with [`bulk-window/read_packed.py`](bulk-window/read_packed.py).
+[`original-windows/`](original-windows/) documents the position trajectories
+of the seven original ABF windows of each SC system (x at every 2 fs step,
+21 files, 1.0 GB), which are assets of the same release.
 Simulation protocols and analysis details are given in the paper and
 Supporting Information. Analysis is implemented in
 [PDDA](https://github.com/mvondomaros-lab/pdda).

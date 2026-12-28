@@ -15,7 +15,8 @@ abstract: >-
   These inputs accompany a study of interval-width selection in the residence-time
   approach to position-dependent diffusivity. Inputs, scripts, and
   checksums for the bulk-window simulations of the stratum corneum systems are
-  included; their position trajectories are attached to a release. Other
+  included; their position trajectories and those of the original ABF windows
+  of these systems are attached to a release. Other
   production trajectories and restart checkpoints are not included.
 authors:
   - family-names: von Domaros

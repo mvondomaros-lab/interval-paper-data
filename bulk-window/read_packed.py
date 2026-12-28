@@ -77,6 +77,13 @@ In Python:
     t_ps = 0.002 * np.arange(x.size)
 
 The full array takes 0.82 GB; decoding needs about twice that at its peak.
+
+Original ABF windows
+--------------------
+The files sc_<system>_window_<NN>.npz (see ../original-windows/README.md) use
+the same arrays and are read by the same functions. They hold x, the coordinate
+of the paper, instead of x'; their length and offset x0 differ from file to
+file, and the analysis uses all of their frames.
 """
 from __future__ import annotations
 
@@ -139,7 +146,7 @@ def info(path):
     p = Path(path)
     z = _open(p)
     x = load_packed(p)
-    used = x[DISCARD_FRAMES:]
+    used = x if "_window_" in p.name else x[DISCARD_FRAMES:]   # original windows: all frames are used
     h = hashlib.sha256()
     with open(p, "rb") as f:
         for block in iter(lambda: f.read(1 << 20), b""):

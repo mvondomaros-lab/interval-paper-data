@@ -131,7 +131,7 @@ setup. To run elsewhere, adapt these paths:
 ## Data files
 
 The 48 packed trajectories are assets of the GitHub release
-[`TAG`](https://github.com/mvondomaros-lab/interval-paper-data/releases/tag/TAG)
+[`v1.0`](https://github.com/mvondomaros-lab/interval-paper-data/releases/tag/v1.0)
 of this repository:
 
 ```
@@ -224,7 +224,7 @@ windows in `bw_run3.py` (`old_windows_npy`), they are unchanged.
 - Intervals near L_z/2 therefore see continuous motion across the middle of the
   water slab.
 - The bulk-window data are combined with the seven original ABF windows of each
-  system.
+  system (see [`../original-windows/`](../original-windows/)).
 
 | Script | Purpose |
 | --- | --- |
@@ -242,7 +242,8 @@ records the MD5 sums of the PDDA sources used; they are those of that commit.
 **Paths.** The scripts refer to the original working folders: the packed files
 as `../packed3/rNN.npz`, PDDA in `~/Projects/PDDA`, and outputs under
 `../results3/`. The seven original ABF windows are read from PDDA's
-`data/raw/sc_<system>/window_NN.z`.
+`data/raw/sc_<system>/window_NN.z`, one x value per line; their packed form
+is described in [`../original-windows/`](../original-windows/).
 
 ## Not included
 
@@ -253,8 +254,6 @@ as `../packed3/rNN.npz`, PDDA in `~/Projects/PDDA`, and outputs under
   output, and the force and energy columns of the Colvars trajectories.
 - x′ at full float64 precision; the release files are the encoded form
   described above.
-- The seven original ABF windows of each system, which the combined analysis
-  also uses.
 - Outputs of the technical checks and analysis.
 
 ## License
