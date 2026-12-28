@@ -1,0 +1,97 @@
+replica	segment	first_step	last_step	t_start_ns	t_end_ns	seed	coordinates_from	bias_state_from
+r01	1	0	17000000	0.0	34.0	191109810	starts/r01.coor, starts/r01.xsc	pooled_bias/r01.colvars.state
+r01	2	17000000	34000000	34.0	68.0	144107589	end of segment 1	end of segment 1
+r01	3	34000000	51000000	68.0	102.0	222326702	end of segment 2	end of segment 2
+r01	4	51000000	68000000	102.0	136.0	70809664	end of segment 3	end of segment 3
+r01	5	68000000	85000000	136.0	170.0	9419168	end of segment 4	end of segment 4
+r01	6	85000000	102000000	170.0	204.0	197659104	end of segment 5	end of segment 5
+r02	1	0	17000000	0.0	34.0	146849665	starts/r02.coor, starts/r02.xsc	pooled_bias/r02.colvars.state
+r02	2	17000000	34000000	34.0	68.0	190844480	end of segment 1	end of segment 1
+r02	3	34000000	51000000	68.0	102.0	102951512	end of segment 2	end of segment 2
+r02	4	51000000	68000000	102.0	136.0	224683870	end of segment 3	end of segment 3
+r02	5	68000000	85000000	136.0	170.0	251118352	end of segment 4	end of segment 4
+r02	6	85000000	102000000	170.0	204.0	203574208	end of segment 5	end of segment 5
+r03	1	0	17000000	0.0	34.0	42938380	starts/r03.coor, starts/r03.xsc	pooled_bias/r03.colvars.state
+r03	2	17000000	34000000	34.0	68.0	216130653	end of segment 1	end of segment 1
+r03	3	34000000	51000000	68.0	102.0	105973739	end of segment 2	end of segment 2
+r03	4	51000000	68000000	102.0	136.0	159560857	end of segment 3	end of segment 3
+r03	5	68000000	85000000	136.0	170.0	210211325	end of segment 4	end of segment 4
+r03	6	85000000	102000000	170.0	204.0	29525685	end of segment 5	end of segment 5
+r04	1	0	17000000	0.0	34.0	30393476	starts/r04.coor, starts/r04.xsc	pooled_bias/r04.colvars.state
+r04	2	17000000	34000000	34.0	68.0	95529449	end of segment 1	end of segment 1
+r04	3	34000000	51000000	68.0	102.0	246025168	end of segment 2	end of segment 2
+r04	4	51000000	68000000	102.0	136.0	23718311	end of segment 3	end of segment 3
+r04	5	68000000	85000000	136.0	170.0	68744977	end of segment 4	end of segment 4
+r04	6	85000000	102000000	170.0	204.0	189325325	end of segment 5	end of segment 5
+r05	1	0	17000000	0.0	34.0	72689800	starts/r05.coor, starts/r05.xsc	pooled_bias/r05.colvars.state
+r05	2	17000000	34000000	34.0	68.0	140606984	end of segment 1	end of segment 1
+r05	3	34000000	51000000	68.0	102.0	190971379	end of segment 2	end of segment 2
+r05	4	51000000	68000000	102.0	136.0	240615585	end of segment 3	end of segment 3
+r05	5	68000000	85000000	136.0	170.0	153253264	end of segment 4	end of segment 4
+r05	6	85000000	102000000	170.0	204.0	25665046	end of segment 5	end of segment 5
+r06	1	0	17000000	0.0	34.0	36070254	starts/r06.coor, starts/r06.xsc	pooled_bias/r06.colvars.state
+r06	2	17000000	34000000	34.0	68.0	74260069	end of segment 1	end of segment 1
+r06	3	34000000	51000000	68.0	102.0	50822784	end of segment 2	end of segment 2
+r06	4	51000000	68000000	102.0	136.0	89697383	end of segment 3	end of segment 3
+r06	5	68000000	85000000	136.0	170.0	62903939	end of segment 4	end of segment 4
+r06	6	85000000	102000000	170.0	204.0	50429513	end of segment 5	end of segment 5
+r07	1	0	17000000	0.0	34.0	219460032	starts/r07.coor, starts/r07.xsc	pooled_bias/r07.colvars.state
+r07	2	17000000	34000000	34.0	68.0	49691156	end of segment 1	end of segment 1
+r07	3	34000000	51000000	68.0	102.0	266737339	end of segment 2	end of segment 2
+r07	4	51000000	68000000	102.0	136.0	73356911	end of segment 3	end of segment 3
+r07	5	68000000	85000000	136.0	170.0	158461535	end of segment 4	end of segment 4
+r07	6	85000000	102000000	170.0	204.0	25755115	end of segment 5	end of segment 5
+r08	1	0	17000000	0.0	34.0	24763378	starts/r08.coor, starts/r08.xsc	pooled_bias/r08.colvars.state
+r08	2	17000000	34000000	34.0	68.0	178500803	end of segment 1	end of segment 1
+r08	3	34000000	51000000	68.0	102.0	44708488	end of segment 2	end of segment 2
+r08	4	51000000	68000000	102.0	136.0	205675112	end of segment 3	end of segment 3
+r08	5	68000000	85000000	136.0	170.0	23370855	end of segment 4	end of segment 4
+r08	6	85000000	102000000	170.0	204.0	199133961	end of segment 5	end of segment 5
+r09	1	0	17000000	0.0	34.0	90482699	starts/r09.coor, starts/r09.xsc	pooled_bias/r09.colvars.state
+r09	2	17000000	34000000	34.0	68.0	163671921	end of segment 1	end of segment 1
+r09	3	34000000	51000000	68.0	102.0	134921846	end of segment 2	end of segment 2
+r09	4	51000000	68000000	102.0	136.0	3207138	end of segment 3	end of segment 3
+r09	5	68000000	85000000	136.0	170.0	169039827	end of segment 4	end of segment 4
+r09	6	85000000	102000000	170.0	204.0	88180319	end of segment 5	end of segment 5
+r10	1	0	17000000	0.0	34.0	130329265	starts/r10.coor, starts/r10.xsc	pooled_bias/r10.colvars.state
+r10	2	17000000	34000000	34.0	68.0	199529288	end of segment 1	end of segment 1
+r10	3	34000000	51000000	68.0	102.0	250397350	end of segment 2	end of segment 2
+r10	4	51000000	68000000	102.0	136.0	20477241	end of segment 3	end of segment 3
+r10	5	68000000	85000000	136.0	170.0	195185191	end of segment 4	end of segment 4
+r10	6	85000000	102000000	170.0	204.0	17837533	end of segment 5	end of segment 5
+r11	1	0	17000000	0.0	34.0	40299975	starts/r11.coor, starts/r11.xsc	pooled_bias/r11.colvars.state
+r11	2	17000000	34000000	34.0	68.0	221122000	end of segment 1	end of segment 1
+r11	3	34000000	51000000	68.0	102.0	236279087	end of segment 2	end of segment 2
+r11	4	51000000	68000000	102.0	136.0	109072012	end of segment 3	end of segment 3
+r11	5	68000000	85000000	136.0	170.0	97200809	end of segment 4	end of segment 4
+r11	6	85000000	102000000	170.0	204.0	207071520	end of segment 5	end of segment 5
+r12	1	0	17000000	0.0	34.0	112384603	starts/r12.coor, starts/r12.xsc	pooled_bias/r12.colvars.state
+r12	2	17000000	34000000	34.0	68.0	88292206	end of segment 1	end of segment 1
+r12	3	34000000	51000000	68.0	102.0	179811157	end of segment 2	end of segment 2
+r12	4	51000000	68000000	102.0	136.0	13471374	end of segment 3	end of segment 3
+r12	5	68000000	85000000	136.0	170.0	60698524	end of segment 4	end of segment 4
+r12	6	85000000	102000000	170.0	204.0	132567848	end of segment 5	end of segment 5
+r13	1	0	17000000	0.0	34.0	186590870	starts/r13.coor, starts/r13.xsc	pooled_bias/r13.colvars.state
+r13	2	17000000	34000000	34.0	68.0	84414432	end of segment 1	end of segment 1
+r13	3	34000000	51000000	68.0	102.0	235644342	end of segment 2	end of segment 2
+r13	4	51000000	68000000	102.0	136.0	139014348	end of segment 3	end of segment 3
+r13	5	68000000	85000000	136.0	170.0	179424353	end of segment 4	end of segment 4
+r13	6	85000000	102000000	170.0	204.0	46172905	end of segment 5	end of segment 5
+r14	1	0	17000000	0.0	34.0	46915753	starts/r14.coor, starts/r14.xsc	pooled_bias/r14.colvars.state
+r14	2	17000000	34000000	34.0	68.0	37206075	end of segment 1	end of segment 1
+r14	3	34000000	51000000	68.0	102.0	268386591	end of segment 2	end of segment 2
+r14	4	51000000	68000000	102.0	136.0	19303631	end of segment 3	end of segment 3
+r14	5	68000000	85000000	136.0	170.0	69101028	end of segment 4	end of segment 4
+r14	6	85000000	102000000	170.0	204.0	67207984	end of segment 5	end of segment 5
+r15	1	0	17000000	0.0	34.0	226035016	starts/r15.coor, starts/r15.xsc	pooled_bias/r15.colvars.state
+r15	2	17000000	34000000	34.0	68.0	193312544	end of segment 1	end of segment 1
+r15	3	34000000	51000000	68.0	102.0	237436009	end of segment 2	end of segment 2
+r15	4	51000000	68000000	102.0	136.0	243864535	end of segment 3	end of segment 3
+r15	5	68000000	85000000	136.0	170.0	4964691	end of segment 4	end of segment 4
+r15	6	85000000	102000000	170.0	204.0	72992197	end of segment 5	end of segment 5
+r16	1	0	17000000	0.0	34.0	174210584	starts/r16.coor, starts/r16.xsc	pooled_bias/r16.colvars.state
+r16	2	17000000	34000000	34.0	68.0	177763451	end of segment 1	end of segment 1
+r16	3	34000000	51000000	68.0	102.0	226382063	end of segment 2	end of segment 2
+r16	4	51000000	68000000	102.0	136.0	38123361	end of segment 3	end of segment 3
+r16	5	68000000	85000000	136.0	170.0	44111153	end of segment 4	end of segment 4
+r16	6	85000000	102000000	170.0	204.0	72710687	end of segment 5	end of segment 5

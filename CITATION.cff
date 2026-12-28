@@ -13,8 +13,10 @@ abstract: >-
   information, and selected NAMD/Colvars configurations for water in POPC lipid
   bilayers and water, acetone, and 6-MHO in a model stratum corneum lipid barrier.
   These inputs accompany a study of interval-width selection in the residence-time
-  approach to position-dependent diffusivity. Production trajectories, restart
-  checkpoints, and analysis scripts are not included.
+  approach to position-dependent diffusivity. Inputs, scripts, and
+  checksums for the bulk-window simulations of the stratum corneum systems are
+  included; their position trajectories are attached to a release. Other
+  production trajectories and restart checkpoints are not included.
 authors:
   - family-names: von Domaros
     given-names: Michael

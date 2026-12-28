@@ -1,0 +1,7 @@
+# PDDA HEAD 398f4c26ae47a90a625a01a81d7be7f541be6949, working tree dirty (22 entries); md5 of sources used
+1f7981fd371a5f81a2ffdd23e66906fc pdda/__init__.py
+963b6cb989c2aa51c0c14e17ae070d95 pdda/profiles.py
+ff7d8a0daff00295892535d8bc6e098c pdda/propagators.py
+9f792b2a3b006498397376dd6527e9fb pdda/rta.py
+fcb563a91b259c0dd3daba2d76f1f0e4 pdda/statistics.py
+4e83e2218412552d0138e186500d064a notebooks/cache_helpers.py
